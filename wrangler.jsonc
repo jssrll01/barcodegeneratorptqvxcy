@@ -1,7 +1,8 @@
 {
-  "name": "bar",
+  "name": "barcodegenerator",
   "compatibility_date": "2026-12-12",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
   }
 }
