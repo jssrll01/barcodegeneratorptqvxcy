@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" translate="no" data-theme="light" data-palette="teal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Barcoder - Barcode generator and scanner</title>
+    <meta name="description" content="Barcoder generates and scans QR codes and barcodes. Private, offline-ready, and installable. No account needed." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="google" content="notranslate" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Barcoder" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Barcoder - Barcode generator and scanner" />
+    <meta property="og:description" content="Generate and scan QR codes and barcodes. Private, offline-ready, and installable." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var s = JSON.parse(localStorage.getItem('barcoder:v1:settings') || 'null') || {};
+          var dark = s.theme === 'dark' || ((s.theme || 'system') === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.dataset.palette = s.palette || 'teal';
+          root.dataset.text = s.textSize || 'default';
+          root.dataset.density = s.density || 'comfortable';
+          root.dataset.corners = s.corners || 'default';
+        } catch (e) {
+          root.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; height: 100%; background: #f3f6f5; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #0c1413; }
+      #splash { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #f3f6f5; color: #0f766e; font: 600 18px/1 system-ui, sans-serif; letter-spacing: 0.02em; transition: opacity 0.22s ease; }
+      html[data-theme="dark"] #splash { background: #0c1413; color: #5eead4; }
+      #splash img { width: 76px; height: 76px; }
+      #splash.is-done { opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true"><img src="/icon.svg" alt="" width="76" height="76" /><span>Barcoder</span></div>
+    <div id="root"></div>
+    <noscript>Barcoder needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

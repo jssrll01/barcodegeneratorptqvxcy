@@ -1,0 +1,136 @@
+:root {
+  --font-ui: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.0625rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+
+  --density: 1;
+  --corner: 1;
+  --intensity: 1;
+
+  --s-1: calc(0.25rem * var(--density));
+  --s-2: calc(0.5rem * var(--density));
+  --s-3: calc(0.75rem * var(--density));
+  --s-4: calc(1rem * var(--density));
+  --s-5: calc(1.5rem * var(--density));
+  --s-6: calc(2rem * var(--density));
+  --s-7: calc(3rem * var(--density));
+  --s-8: calc(4rem * var(--density));
+
+  --r-s: calc(0.25rem * var(--corner));
+  --r-m: calc(0.5rem * var(--corner));
+  --r-l: calc(0.75rem * var(--corner));
+  --r-xl: calc(1.125rem * var(--corner));
+
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 340ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --shift: 12px;
+
+  --nav-h: 4.25rem;
+  --rail-w: 5.75rem;
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+
+  --z-banner: 15;
+  --z-nav: 20;
+  --z-overlay: 50;
+  --z-pop: 60;
+  --z-toast: 70;
+
+  --hue: 185;
+  --hue-2: 165;
+  --hue-s: 70;
+  --chroma: 0.105;
+  --solid-l: 0.46;
+  --grad-step: 0.05;
+  --on-accent: #ffffff;
+  --neutral-hue: 190;
+  --neutral-chroma: 0.01;
+
+  --accent-c: calc(var(--chroma) * var(--intensity));
+  --accent: oklch(var(--solid-l) var(--accent-c) var(--hue));
+  --accent-end: oklch(calc(var(--solid-l) + var(--grad-step)) var(--accent-c) var(--hue-2));
+  --grad-accent: linear-gradient(135deg, var(--accent), var(--accent-end));
+}
+
+[data-density="compact"] { --density: 0.85; }
+[data-corners="sharp"] { --corner: 0.4; }
+[data-corners="round"] { --corner: 1.6; }
+
+[data-palette="teal"] { --hue: 185; --hue-2: 165; --hue-s: 70; --chroma: 0.105; --solid-l: 0.46; --grad-step: 0.05; --on-accent: #ffffff; --neutral-hue: 190; --neutral-chroma: 0.01; }
+[data-palette="emerald"] { --hue: 158; --hue-2: 140; --hue-s: 95; --chroma: 0.125; --solid-l: 0.47; --grad-step: 0.05; --on-accent: #ffffff; --neutral-hue: 160; --neutral-chroma: 0.011; }
+[data-palette="amber"] { --hue: 75; --hue-2: 55; --hue-s: 200; --chroma: 0.15; --solid-l: 0.8; --grad-step: -0.05; --on-accent: #1d1507; --neutral-hue: 80; --neutral-chroma: 0.012; }
+[data-palette="ember"] { --hue: 40; --hue-2: 25; --hue-s: 190; --chroma: 0.16; --solid-l: 0.48; --grad-step: 0.03; --on-accent: #ffffff; --neutral-hue: 45; --neutral-chroma: 0.012; }
+[data-palette="lagoon"] { --hue: 215; --hue-2: 195; --hue-s: 80; --chroma: 0.1; --solid-l: 0.47; --grad-step: 0.05; --on-accent: #ffffff; --neutral-hue: 220; --neutral-chroma: 0.01; }
+[data-palette="graphite"] { --hue: 190; --hue-2: 170; --hue-s: 80; --chroma: 0.03; --solid-l: 0.38; --grad-step: 0.06; --on-accent: #ffffff; --neutral-hue: 200; --neutral-chroma: 0.006; }
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: oklch(97.4% var(--neutral-chroma) var(--neutral-hue));
+  --surface-1: oklch(99.3% calc(var(--neutral-chroma) * 0.3) var(--neutral-hue));
+  --surface-2: oklch(95.2% var(--neutral-chroma) var(--neutral-hue));
+  --surface-3: oklch(91.5% calc(var(--neutral-chroma) * 1.1) var(--neutral-hue));
+  --border: oklch(88.5% calc(var(--neutral-chroma) * 1.1) var(--neutral-hue));
+  --border-strong: oklch(74% calc(var(--neutral-chroma) * 1.2) var(--neutral-hue));
+  --text: oklch(23% calc(var(--neutral-chroma) * 1.4) var(--neutral-hue));
+  --text-muted: oklch(44% calc(var(--neutral-chroma) * 1.3) var(--neutral-hue));
+  --accent-text: oklch(41% var(--accent-c) var(--hue));
+  --accent-soft: oklch(94.5% calc(var(--accent-c) * 0.3) var(--hue));
+  --secondary: oklch(46% calc(var(--accent-c) * 0.9) var(--hue-s));
+  --secondary-soft: oklch(94.5% calc(var(--accent-c) * 0.3) var(--hue-s));
+  --success: oklch(44% 0.11 155);
+  --success-soft: oklch(94.5% 0.04 155);
+  --warning: oklch(47% 0.1 70);
+  --warning-soft: oklch(95% 0.05 85);
+  --error: oklch(49% 0.17 27);
+  --error-soft: oklch(95% 0.03 25);
+  --info: oklch(47% 0.09 235);
+  --info-soft: oklch(94.5% 0.03 235);
+  --focus: var(--accent-text);
+  --scrim: oklch(20% 0.02 var(--neutral-hue) / 0.45);
+  --shadow-1: 0 1px 2px oklch(25% 0.03 var(--neutral-hue) / 0.12);
+  --shadow-2: 0 1px 2px oklch(25% 0.03 var(--neutral-hue) / 0.1), 0 6px 16px -6px oklch(25% 0.03 var(--neutral-hue) / 0.18);
+  --shadow-3: 0 2px 4px oklch(25% 0.03 var(--neutral-hue) / 0.1), 0 18px 40px -12px oklch(25% 0.03 var(--neutral-hue) / 0.3);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: oklch(16.5% var(--neutral-chroma) var(--neutral-hue));
+  --surface-1: oklch(20.5% var(--neutral-chroma) var(--neutral-hue));
+  --surface-2: oklch(24% var(--neutral-chroma) var(--neutral-hue));
+  --surface-3: oklch(28.5% var(--neutral-chroma) var(--neutral-hue));
+  --border: oklch(30% var(--neutral-chroma) var(--neutral-hue));
+  --border-strong: oklch(44% var(--neutral-chroma) var(--neutral-hue));
+  --text: oklch(94% calc(var(--neutral-chroma) * 0.6) var(--neutral-hue));
+  --text-muted: oklch(73% calc(var(--neutral-chroma) * 0.8) var(--neutral-hue));
+  --accent-text: oklch(80% var(--accent-c) var(--hue));
+  --accent-soft: oklch(29% calc(var(--accent-c) * 0.45) var(--hue));
+  --secondary: oklch(80% calc(var(--accent-c) * 0.9) var(--hue-s));
+  --secondary-soft: oklch(29% calc(var(--accent-c) * 0.4) var(--hue-s));
+  --success: oklch(78% 0.13 155);
+  --success-soft: oklch(28% 0.05 155);
+  --warning: oklch(80% 0.12 80);
+  --warning-soft: oklch(29% 0.05 80);
+  --error: oklch(75% 0.15 25);
+  --error-soft: oklch(29% 0.06 25);
+  --info: oklch(78% 0.09 235);
+  --info-soft: oklch(28% 0.04 235);
+  --focus: var(--accent-text);
+  --scrim: oklch(8% 0.01 var(--neutral-hue) / 0.6);
+  --shadow-1: 0 1px 2px oklch(5% 0 0 / 0.5);
+  --shadow-2: 0 1px 2px oklch(5% 0 0 / 0.4), 0 6px 16px -6px oklch(5% 0 0 / 0.6);
+  --shadow-3: 0 2px 4px oklch(5% 0 0 / 0.4), 0 18px 40px -12px oklch(5% 0 0 / 0.75);
+}

@@ -1,0 +1,37 @@
+@keyframes page-in { from { opacity: 0; transform: translateY(var(--shift)); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--shift)) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { to { transform: translateX(100%); } }
+@keyframes item-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bar-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes result-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes check-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes scan-move { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+.spin { animation: spin 0.8s linear infinite; }
+.check-pop { animation: check-pop var(--dur-base) var(--ease-out); }
+.bar-draw { animation: bar-draw var(--dur-slow) var(--ease-out); }
+.result-in { animation: result-in var(--dur-slow) var(--ease-out); }
+.stagger > * { animation: item-in var(--dur-base) var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 12) * 28ms); }
+
+.scan-window { position: absolute; inset: 14% 10%; overflow: hidden; pointer-events: none; }
+.scan-line {
+  width: 100%;
+  height: 100%;
+  border-bottom: 2px solid var(--accent-end);
+  background: linear-gradient(to top, color-mix(in oklab, var(--accent) 35%, transparent), transparent 40%);
+  animation: scan-move 2.2s var(--ease-inout) infinite alternate;
+}
+
+[data-anim="subtle"] { --shift: 4px; --dur-base: 140ms; --dur-slow: 220ms; }
+
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+[data-motion="reduce"] .spin { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; }
+[data-motion="reduce"] .skeleton::after { display: none; }
